@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  # Existing FastAPI monitoring
+  - job_name: reliabilityiq-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["reliabilityiq-api:8000"]
+
+  # New Django e-commerce monitoring
+  - job_name: django-ecommerce
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["host.docker.internal:8001"]
